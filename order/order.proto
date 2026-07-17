@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "./order";
+
+// -------------------------------
+// 创建订单
+// -------------------------------
+message CreateOrderReq {
+  int64 user_id = 1;
+  int64 product_id = 2;
+  int64 num = 3;
+}
+
+message CreateOrderResp {
+  int64 id = 1;
+}
+
+// -------------------------------
+// 订单详情
+// -------------------------------
+message OrderInfoReq {
+  int64 id = 1;
+}
+
+message OrderInfoResp {
+  int64 id = 1;
+  int64 user_id = 2;
+  int64 product_id = 3;
+  int64 num = 4;
+  int64 create_time = 5;
+  int64 update_time = 6;
+}
+
+// -------------------------------
+// 用户订单列表
+// -------------------------------
+message OrderListReq {
+  int64 user_id = 1;
+  int64 page = 2;
+  int64 page_size = 3;
+}
+
+message OrderListResp {
+  repeated OrderInfoResp orders = 1;
+  int64 total = 2;
+}
+
+// -------------------------------
+// 取消订单
+// -------------------------------
+message CancelOrderReq {
+  int64 id = 1;
+}
+
+message CancelOrderResp {
+  bool success = 1;
+}
+
+// -------------------------------
+// Order Service
+// -------------------------------
+service Order {
+  rpc CreateOrder(CreateOrderReq) returns (CreateOrderResp);
+  rpc OrderInfo(OrderInfoReq) returns (OrderInfoResp);
+  rpc OrderList(OrderListReq) returns (OrderListResp);
+  rpc CancelOrder(CancelOrderReq) returns (CancelOrderResp);
+}

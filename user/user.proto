@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./user";
+
+// -------------------------------
+// 用户注册
+// -------------------------------
+message RegisterReq {
+  string username = 1;
+  string password = 2;
+}
+
+message RegisterResp {
+  int64 id = 1;
+  string username = 2;
+  string token = 3;
+}
+
+// -------------------------------
+// 用户登录
+// -------------------------------
+message LoginReq {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResp {
+  int64 id = 1;
+  string username = 2;
+  string token = 3;
+}
+
+// -------------------------------
+// 用户信息
+// -------------------------------
+message UserInfoReq {
+  int64 id = 1;
+}
+
+message UserInfoResp {
+  int64 id = 1;
+  string username = 2;
+  int64 create_time = 3;
+  int64 update_time = 4;
+}
+
+// -------------------------------
+// User Service
+// -------------------------------
+service User {
+  rpc Register(RegisterReq) returns (RegisterResp);
+  rpc Login(LoginReq) returns (LoginResp);
+  rpc UserInfo(UserInfoReq) returns (UserInfoResp);
+}
