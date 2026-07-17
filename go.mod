@@ -1,4 +1,4 @@
-module proto_repo
+module github.com/kyirving/proto_repo
 
 go 1.21
 
